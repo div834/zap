@@ -1,0 +1,1 @@
+patient_id,age,female,bsa,diagnosis,treatment_phase,n_pregnancies,prior_rbc_units,prior_rdp_units,prior_sdap_units,prior_non_leukoreduced,prior_transplant,allo_hsct_planned,baseline_plt,baseline_hb,baseline_wbc,albumin,spleen_size_cm,fever_at_index,sepsis_at_index,dic_at_index,active_bleeding,vod_sos,gvhd,amphotericin,vancomycin,heparin,atg

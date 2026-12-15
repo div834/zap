@@ -1,0 +1,8 @@
+# Never commit real patient data or trained models built on it
+data/*.csv
+!data/data_dictionary.csv
+!data/template_patients.csv
+!data/template_transfusions.csv
+outputs/
+__pycache__/
+data/synthetic/

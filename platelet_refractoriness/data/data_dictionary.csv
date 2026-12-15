@@ -1,0 +1,40 @@
+table,variable,type,unit_or_values,definition,when_measured
+patients,patient_id,id,,Pseudonymised study ID (no MRN/name),
+patients,age,numeric,years,Age at index,index
+patients,female,binary,0/1,Sex female,index
+patients,bsa,numeric,m2,Body surface area (Mosteller),index
+patients,diagnosis,categorical,AML/ALL/MDS/AA/LYMPHOMA/MYELOMA/OTHER,Primary haematological diagnosis,index
+patients,treatment_phase,categorical,INDUCTION/CONSOLIDATION/SALVAGE/HSCT/SUPPORTIVE,Phase of therapy at index,index
+patients,n_pregnancies,numeric,count,Gravidity (incl. miscarriage/abortion); 0 for males; blank if unknown,index
+patients,prior_rbc_units,numeric,units,Red cell units received before index (any hospital),before index
+patients,prior_rdp_units,numeric,units,Random-donor platelet units before index (count each donor unit in a pool),before index
+patients,prior_sdap_units,numeric,units,Single-donor apheresis platelet units before index,before index
+patients,prior_non_leukoreduced,binary,0/1,Ever received non-leukoreduced blood products,before index
+patients,prior_transplant,binary,0/1,Prior HSCT or solid organ transplant,before index
+patients,allo_hsct_planned,binary,0/1,Allogeneic HSCT in current episode,index
+patients,baseline_plt,numeric,x10^9/L,Platelet count immediately before index transfusion,index
+patients,baseline_hb,numeric,g/dL,Haemoglobin at index,index
+patients,baseline_wbc,numeric,x10^9/L,Total leucocyte count at index,index
+patients,albumin,numeric,g/dL,Serum albumin within 72 h before index,index
+patients,spleen_size_cm,numeric,cm,Spleen below costal margin (clinical or USG); 0 if not enlarged,index
+patients,fever_at_index,binary,0/1,Temperature >=38.3 C within 24 h of index,index
+patients,sepsis_at_index,binary,0/1,Clinical/culture-proven sepsis at index,index
+patients,dic_at_index,binary,0/1,ISTH overt DIC score >=5 at index,index
+patients,active_bleeding,binary,0/1,WHO grade >=2 bleeding at index,index
+patients,vod_sos,binary,0/1,Veno-occlusive disease / sinusoidal obstruction syndrome,index
+patients,gvhd,binary,0/1,Active graft-versus-host disease,index
+patients,amphotericin,binary,0/1,Receiving amphotericin B at index,index
+patients,vancomycin,binary,0/1,Receiving vancomycin at index,index
+patients,heparin,binary,0/1,Receiving heparin at index,index
+patients,atg,binary,0/1,Received ATG in the last 14 days,index
+patients,immune_refractory,binary,0/1,OPTIONAL alternative outcome: refractory AND HLA class I / HPA antibody positive,outcome
+transfusions,patient_id,id,,Same ID as patients table,
+transfusions,tx_datetime,datetime,YYYY-MM-DD HH:MM,Start of platelet transfusion,
+transfusions,product_type,categorical,SDAP/RDP/BC,Product type,
+transfusions,n_units,numeric,count,Number of donor units in this transfusion (e.g. 4-6 for an RDP pool; 1 for SDAP)
+transfusions,dose_e11,numeric,x10^11,Measured platelet content of the bag/pool (QC). Blank = default per unit (config.py) x n_units
+transfusions,pre_plt,numeric,x10^9/L,Count within 12 h before transfusion,
+transfusions,post_plt_1h,numeric,x10^9/L,Count 10-60 min after end of transfusion (blank if not done),
+transfusions,post_plt_24h,numeric,x10^9/L,Count 18-24 h after transfusion (blank if not done),
+transfusions,bsa,numeric,m2,BSA on the day of transfusion,
+transfusions,abo_compatible,binary,0/1,1 if ABO-identical/compatible (only these count towards the outcome),
