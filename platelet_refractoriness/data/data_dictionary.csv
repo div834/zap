@@ -1,40 +1,49 @@
-table,variable,type,unit_or_values,definition,when_measured
-patients,patient_id,id,,Pseudonymised study ID (no MRN/name),
-patients,age,numeric,years,Age at index,index
-patients,female,binary,0/1,Sex female,index
-patients,bsa,numeric,m2,Body surface area (Mosteller),index
-patients,diagnosis,categorical,AML/ALL/MDS/AA/LYMPHOMA/MYELOMA/OTHER,Primary haematological diagnosis,index
-patients,treatment_phase,categorical,INDUCTION/CONSOLIDATION/SALVAGE/HSCT/SUPPORTIVE,Phase of therapy at index,index
-patients,n_pregnancies,numeric,count,Gravidity (incl. miscarriage/abortion); 0 for males; blank if unknown,index
-patients,prior_rbc_units,numeric,units,Red cell units received before index (any hospital),before index
-patients,prior_rdp_units,numeric,units,Random-donor platelet units before index (count each donor unit in a pool),before index
-patients,prior_sdap_units,numeric,units,Single-donor apheresis platelet units before index,before index
-patients,prior_non_leukoreduced,binary,0/1,Ever received non-leukoreduced blood products,before index
-patients,prior_transplant,binary,0/1,Prior HSCT or solid organ transplant,before index
-patients,allo_hsct_planned,binary,0/1,Allogeneic HSCT in current episode,index
-patients,baseline_plt,numeric,x10^9/L,Platelet count immediately before index transfusion,index
-patients,baseline_hb,numeric,g/dL,Haemoglobin at index,index
-patients,baseline_wbc,numeric,x10^9/L,Total leucocyte count at index,index
-patients,albumin,numeric,g/dL,Serum albumin within 72 h before index,index
-patients,spleen_size_cm,numeric,cm,Spleen below costal margin (clinical or USG); 0 if not enlarged,index
-patients,fever_at_index,binary,0/1,Temperature >=38.3 C within 24 h of index,index
-patients,sepsis_at_index,binary,0/1,Clinical/culture-proven sepsis at index,index
-patients,dic_at_index,binary,0/1,ISTH overt DIC score >=5 at index,index
-patients,active_bleeding,binary,0/1,WHO grade >=2 bleeding at index,index
-patients,vod_sos,binary,0/1,Veno-occlusive disease / sinusoidal obstruction syndrome,index
-patients,gvhd,binary,0/1,Active graft-versus-host disease,index
-patients,amphotericin,binary,0/1,Receiving amphotericin B at index,index
-patients,vancomycin,binary,0/1,Receiving vancomycin at index,index
-patients,heparin,binary,0/1,Receiving heparin at index,index
-patients,atg,binary,0/1,Received ATG in the last 14 days,index
-patients,immune_refractory,binary,0/1,OPTIONAL alternative outcome: refractory AND HLA class I / HPA antibody positive,outcome
-transfusions,patient_id,id,,Same ID as patients table,
-transfusions,tx_datetime,datetime,YYYY-MM-DD HH:MM,Start of platelet transfusion,
-transfusions,product_type,categorical,SDAP/RDP/BC,Product type,
-transfusions,n_units,numeric,count,Number of donor units in this transfusion (e.g. 4-6 for an RDP pool; 1 for SDAP)
-transfusions,dose_e11,numeric,x10^11,Measured platelet content of the bag/pool (QC). Blank = default per unit (config.py) x n_units
-transfusions,pre_plt,numeric,x10^9/L,Count within 12 h before transfusion,
-transfusions,post_plt_1h,numeric,x10^9/L,Count 10-60 min after end of transfusion (blank if not done),
-transfusions,post_plt_24h,numeric,x10^9/L,Count 18-24 h after transfusion (blank if not done),
-transfusions,bsa,numeric,m2,BSA on the day of transfusion,
-transfusions,abo_compatible,binary,0/1,1 if ABO-identical/compatible (only these count towards the outcome),
+table,variable,type,unit_or_values,definition
+patients,patient_id,input,text,Pseudonymised study ID (no name or MRN)
+patients,index_date,input,date,Date of FIRST platelet transfusion of this episode at our centre (time zero)
+patients,age,input,years,Age at index
+patients,female,input,0/1,"1 = female, 0 = male"
+patients,height_cm,input,cm,Height (used to calculate BSA)
+patients,weight_kg,input,kg,Weight at index (used to calculate BSA)
+patients,bsa,formula,m2,"Mosteller BSA, calculated from height and weight. You may overwrite it with a measured value"
+patients,diagnosis,input,"AML, ALL, MDS, AA, LYMPHOMA, MYELOMA, OTHER",Primary haematological diagnosis
+patients,treatment_phase,input,"INDUCTION, CONSOLIDATION, SALVAGE, HSCT, SUPPORTIVE",Phase of therapy at index
+patients,n_pregnancies,input,count,"Gravidity, including miscarriage or abortion. 0 for males. Leave blank if unknown"
+patients,prior_rbc_units,input,units,"Red cell units received BEFORE index, at any hospital"
+patients,prior_rdp_units,input,units,Random-donor platelet units BEFORE index (count each donor unit in a pool)
+patients,prior_sdap_units,input,units,Single-donor apheresis platelet units BEFORE index
+patients,prior_non_leukoreduced,input,0/1,Ever received non-leukoreduced blood products
+patients,prior_transplant,input,0/1,Previous HSCT or solid organ transplant
+patients,allo_hsct_planned,input,0/1,Allogeneic HSCT in this episode
+patients,baseline_plt,input,x10^9/L,Platelet count just before the index transfusion
+patients,baseline_hb,input,g/dL,Haemoglobin at index
+patients,baseline_wbc,input,x10^9/L,Total leucocyte count at index
+patients,albumin,input,g/dL,Serum albumin within 72 h before index
+patients,spleen_size_cm,input,cm,Spleen below costal margin (clinical or USG). 0 if not enlarged
+patients,fever_at_index,input,0/1,Temperature >= 38.3 C within 24 h of index
+patients,sepsis_at_index,input,0/1,Clinical or culture-proven sepsis at index
+patients,dic_at_index,input,0/1,ISTH overt DIC score >= 5 at index
+patients,active_bleeding,input,0/1,WHO grade >= 2 bleeding at index
+patients,vod_sos,input,0/1,Veno-occlusive disease / sinusoidal obstruction syndrome
+patients,gvhd,input,0/1,Active graft-versus-host disease
+patients,amphotericin,input,0/1,Receiving amphotericin B at index
+patients,vancomycin,input,0/1,Receiving vancomycin at index
+patients,heparin,input,0/1,Receiving heparin at index
+patients,atg,input,0/1,Received ATG in the last 14 days
+patients,abo_group,input,"A+, A-, B+, B-, AB+, AB-, O+, O-","Patient ABO/RhD group (descriptive only, not a predictor)"
+patients,hla_class1_antibody,outcome,"POS, NEG, NOT_DONE","HLA class I antibody screen result, if done at any time (OUTCOME data, not a predictor)"
+patients,hpa_antibody,outcome,"POS, NEG, NOT_DONE","HPA antibody result, if done (OUTCOME data, not a predictor)"
+transfusions,patient_id,input,text,Same study ID as on the Patients sheet
+transfusions,tx_datetime,input,date time,Start of the platelet transfusion (yyyy-mm-dd hh:mm)
+transfusions,product_type,input,"SDAP, RDP, BC","SDAP, RDP or BC (buffy-coat)"
+transfusions,n_units,input,count,"Donor units in this transfusion: 1 for SDAP, e.g. 4-6 for an RDP pool"
+transfusions,dose_e11,input,x10^11,"Measured platelet content of the bag or pool from component QC. Leave blank to use the default (SDAP 3.0, RDP 0.55/unit, BC 0.6/unit)"
+transfusions,pre_plt,input,x10^9/L,Platelet count within 12 h BEFORE the transfusion
+transfusions,post_plt_1h,input,x10^9/L,Count 10-60 min after the transfusion ends. Blank if not done
+transfusions,post_plt_24h,input,x10^9/L,Count 18-24 h after the transfusion. Blank if not done
+transfusions,bsa,formula,m2,Looked up from the Patients sheet. Overwrite if BSA changed
+transfusions,abo_compatible,input,0/1,1 if ABO-identical or compatible. Only these count towards the outcome
+transfusions,dose_used,formula,x10^11,"Dose used for the CCI: measured dose, otherwise default x n_units"
+transfusions,cci_1h,formula,,1 h corrected count increment (automatic)
+transfusions,cci_24h,formula,,18-24 h corrected count increment (automatic)
+transfusions,poor_increment,formula,0/1,1 if 1 h CCI < 7500 (or 24 h CCI < 5000 when no 1 h count)

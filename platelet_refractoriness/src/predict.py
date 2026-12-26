@@ -1,7 +1,7 @@
 """Score new patients at their first platelet transfusion.
 
 Usage:
-    python src/predict.py outputs/model_bundle.joblib new_patients.csv -o scored.csv
+    python src/predict.py outputs/model_bundle.joblib new_patients.csv|.xlsx -o scored.csv
 
 Output adds: risk (predicted probability), risk_group, suggested_action,
 and the top 3 factors pushing this patient's risk up.
@@ -15,6 +15,8 @@ import joblib
 import numpy as np
 import pandas as pd
 from xgboost import DMatrix
+
+from tables import read_table
 
 HIGH_ACTION = ("Upfront HLA class I (+/- HPA) antibody screen; if positive, issue "
                "crossmatched / HLA-selected SDAP. Check 1 h CCI after each transfusion.")
@@ -31,7 +33,7 @@ def main():
     a = ap.parse_args()
 
     b = joblib.load(a.bundle)
-    df = pd.read_csv(a.data)
+    df = read_table(a.data, "Patients")
     missing = [c for c in b["features"] if c not in df.columns]
     if missing:
         raise SystemExit(f"Missing columns: {missing}")

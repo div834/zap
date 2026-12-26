@@ -57,14 +57,31 @@ index to the *second* transfusion and set `USE_LANDMARK_FEATURES = True` in `con
 
 ## 2. Data preparation
 
-Prepare two de-identified CSV files using the blank templates in `data/`:
+**Easiest route: the Excel workbook** `data/data_collection_template.xlsx`. It has two sheets:
 
-1. `template_patients.csv`: one row per patient, with predictors at the index.
-2. `template_transfusions.csv`: one row per platelet transfusion, with pre/post counts.
+- **Patients:** one row per patient, with values known at or before the index transfusion.
+  The columns cover demographics, height and weight (BSA is calculated automatically),
+  diagnosis, treatment phase, parity, prior RBC/RDP/SDAP units, non-leukoreduced exposure,
+  previous transplant, baseline counts, albumin, spleen size, fever, sepsis, DIC, bleeding,
+  VOD, GVHD and drugs. ABO group and HLA/HPA antibody results are recorded as outcome data.
+- **Transfusions:** one row per platelet transfusion from the index onwards. The columns are
+  date and time, product (SDAP, RDP or buffy-coat), number of units, measured dose,
+  pre-transfusion count, 1 h count, 24 h count and ABO compatibility. BSA, dose used,
+  1 h and 24 h CCI and the poor-increment flag are calculated automatically.
 
-Variable definitions are in `data/data_dictionary.csv`. Leave unknown values **blank**.
-XGBoost handles missing values natively. Keep `patient_id` pseudonymised and never commit
-real data (`.gitignore` already excludes `data/*.csv` and `outputs/`).
+The workbook has drop-down lists and range checks, a definition note on every column header,
+a Data_Dictionary sheet and an Instructions sheet. Row 2 of each sheet is an example
+(`EXAMPLE001`), which the pipeline ignores. Leave unknown values **blank**: XGBoost handles
+missing values natively. Do not rename the headers in row 1.
+
+To regenerate the workbook: `python src/make_excel_template.py`.
+
+CSV is also accepted: see `data/template_patients.csv`, `data/template_transfusions.csv`
+and `data/data_dictionary.csv`. Keep `patient_id` pseudonymised and never commit real data
+(`.gitignore` already excludes `data/*.csv`, other Excel files and `outputs/`).
+
+If HLA class I / HPA antibody results are entered, `cci.py` also creates
+`immune_refractory`. It is blank for refractory patients who were never tested.
 
 ## 3. Running the pipeline
 
@@ -72,8 +89,9 @@ real data (`.gitignore` already excludes `data/*.csv` and `outputs/`).
 pip install -r requirements.txt
 cd src
 
-# (a) derive the outcome from the transfusion log
-python cci.py ../data/transfusions.csv ../data/patients.csv -o ../data/patients_labelled.csv
+# (a) derive the outcome from the transfusion log (Excel workbook or two CSVs)
+python cci.py ../data/data_collection.xlsx -o ../data/patients_labelled.csv
+# python cci.py ../data/transfusions.csv ../data/patients.csv -o ../data/patients_labelled.csv
 
 # (b) develop and validate the model
 python train.py ../data/patients_labelled.csv --out ../outputs --temporal
@@ -127,7 +145,9 @@ If antibody screening results are available for refractory patients, set
 src/config.py      outcome definition, predictor lists, hyperparameter grid
 src/cci.py         CCI calculation and refractoriness labelling from the transfusion log
 src/train.py       nested CV, metrics, thresholds, DCA, SHAP, final model
-src/predict.py     scores new patients and suggests an action
+src/predict.py     scores new patients (CSV or the workbook's Patients sheet)
+src/tables.py      reads CSV or Excel and skips example and blank rows
+src/make_excel_template.py  builds the data-collection workbook
 src/synthetic.py   synthetic cohort for testing only
-data/              data dictionary and blank templates
+data/              Excel data-collection workbook, data dictionary, CSV templates
 ```

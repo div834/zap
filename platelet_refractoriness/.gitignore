@@ -3,6 +3,10 @@ data/*.csv
 !data/data_dictionary.csv
 !data/template_patients.csv
 !data/template_transfusions.csv
+!data/data_collection_template.xlsx
 outputs/
 __pycache__/
 data/synthetic/
+
+data/*.xlsx
+!data/data_collection_template.xlsx
